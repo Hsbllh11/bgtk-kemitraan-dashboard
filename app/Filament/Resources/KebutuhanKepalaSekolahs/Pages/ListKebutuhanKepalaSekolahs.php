@@ -4,6 +4,7 @@ namespace App\Filament\Resources\KebutuhanKepalaSekolahs\Pages;
 
 use App\Filament\Resources\KebutuhanKepalaSekolahs\KebutuhanKepalaSekolahResource;
 use App\Imports\KebutuhanKepalaSekolahImport;
+use App\Support\ImportTemplate;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
@@ -20,6 +21,12 @@ class ListKebutuhanKepalaSekolahs extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('template')
+                ->label('Download Format')
+                ->icon('heroicon-o-document-arrow-down')
+                ->color('gray')
+                ->action(fn () => ImportTemplate::for('sekolah')),
+
             Action::make('import')
                 ->label('Import Data')
                 ->icon('heroicon-o-arrow-up-tray')

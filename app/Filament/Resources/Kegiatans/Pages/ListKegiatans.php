@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Kegiatans\Pages;
 
 use App\Filament\Resources\Kegiatans\KegiatanResource;
 use App\Imports\KegiatanImport;
+use App\Support\ImportTemplate;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
 use Filament\Forms\Components\FileUpload;
@@ -19,6 +20,12 @@ class ListKegiatans extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('template')
+                ->label('Download Format')
+                ->icon('heroicon-o-document-arrow-down')
+                ->color('gray')
+                ->action(fn () => ImportTemplate::for('kegiatan')),
+
             Action::make('import')
                 ->label('Import Data')
                 ->icon('heroicon-o-arrow-up-tray')

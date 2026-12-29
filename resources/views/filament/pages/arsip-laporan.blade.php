@@ -121,6 +121,53 @@
     .gd-upl { position:fixed; right:24px; bottom:24px; z-index:70; width:320px; background:var(--gd-card); color:var(--gd-text); border:1px solid var(--gd-border); border-radius:12px; padding:14px 16px; box-shadow:0 4px 20px rgba(0,0,0,.4); font-size:14px; }
     .gd-upl-bar { height:6px; background:var(--gd-bg); border-radius:999px; overflow:hidden; margin-top:10px; }
     .gd-upl-bar > div { height:100%; background:#1a73e8; transition:width .2s; }
+
+    /* ===== Perbaikan tampilan (light mode lebih hidup) ===== */
+    .gd { --gd-bg:#f1f5fb; --gd-hover:#e4ecfa; --gd-border:#e2e8f0; --gd-sel:#d3e3fd; --gd-folder:#f59e0b; --gd-accent:#1a73e8; }
+    .dark .gd { --gd-folder:#fbbf24; }
+
+    /* Panel utama: kartu putih bersudut membulat */
+    .gd { background:#fff; border:1px solid var(--gd-border); border-radius:16px; padding:20px; box-shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.05); }
+    .dark .gd { background:transparent; border-color:transparent; box-shadow:none; }
+
+    /* Breadcrumb */
+    .gd-crumbs { font-size:18px; }
+    .gd-crumb.active { color:var(--gd-accent); }
+    .dark .gd-crumb.active { color:var(--gd-text); }
+
+    /* Toggle tampilan dan chip filter */
+    .gd-toggle { background:var(--gd-bg); border-color:transparent; padding:3px; }
+    .gd-toggle button { border-radius:999px; }
+    .gd-toggle button.on { background:#fff; color:var(--gd-accent); box-shadow:0 1px 3px rgba(15,23,42,.15); }
+    .dark .gd-toggle button.on { background:var(--gd-sel); color:var(--gd-text); box-shadow:none; }
+    .gd-chip { background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+    .dark .gd-chip { background:transparent; box-shadow:none; }
+    .gd-chip.on { color:var(--gd-accent); }
+    .gd-search { border:1px solid var(--gd-border); }
+    .gd-search:focus-within { background:#fff; border-color:var(--gd-accent); box-shadow:0 0 0 3px rgba(26,115,232,.15); }
+    .dark .gd-search:focus-within { background:var(--gd-bg); }
+
+    /* Ikon folder berwarna */
+    .t-folder { color:var(--gd-folder); }
+
+    /* Daftar: header berlatar, baris dengan hover jelas */
+    .gd-head { background:var(--gd-bg); border-bottom:0; border-radius:10px; margin-bottom:6px; }
+    .gd-row { border-bottom:1px solid var(--gd-border); }
+    .gd-body { border-radius:10px; transition:background .12s; }
+    .gd-body:hover { background:var(--gd-hover); border-bottom-color:transparent; }
+    .gd-body .gd-name span { color:var(--gd-text); }
+    .sel { box-shadow:inset 3px 0 0 var(--gd-accent); }
+
+    /* Grid: kartu dan folder dengan batas, bayangan, dan efek angkat */
+    .gd-folder, .gd-card { border:1px solid var(--gd-border); box-shadow:0 1px 2px rgba(15,23,42,.05); transition:box-shadow .15s, transform .15s, background .15s; }
+    .gd-folder:hover, .gd-card:hover { box-shadow:0 6px 18px rgba(15,23,42,.1); transform:translateY(-1px); }
+    .dark .gd-folder, .dark .gd-card { box-shadow:none; }
+    .dark .gd-folder:hover, .dark .gd-card:hover { box-shadow:none; transform:none; }
+    .gd-preview { background:var(--gd-card); border:1px solid var(--gd-border); }
+    .gd-title { text-transform:uppercase; letter-spacing:.04em; font-size:12px; }
+
+    /* Bar "dipilih" */
+    .gd-bulk { box-shadow:0 1px 3px rgba(15,23,42,.12); }
 </style>
 
 <script>

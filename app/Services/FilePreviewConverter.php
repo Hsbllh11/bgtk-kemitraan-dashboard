@@ -21,6 +21,10 @@ class FilePreviewConverter
             return $target;
         }
 
+        // Batas PHP harus lebih besar dari timeout proses (120 detik),
+        // agar Process::timeout(120) bisa tercapai sebelum PHP memutus eksekusi.
+        set_time_limit(180);
+
         $ext    = strtolower(pathinfo($file->nama, PATHINFO_EXTENSION));
         $tmpDir = storage_path('app/private/arsip-preview-tmp/' . Str::uuid());
         File::ensureDirectoryExists($tmpDir);
